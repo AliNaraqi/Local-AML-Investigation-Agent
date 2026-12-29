@@ -132,58 +132,7 @@ CPU inference:
 was actually **true** — the gate did not count collection lengths as evidence figures, so it
 rejected a correct statement about the number of currencies. That run is what found the defect.
 
-## Deliverables
 
-All twelve from plan §10:
-
-- [x] Reproducible AMLworld data and feature pipeline
-- [x] Detection model with temporal benchmark comparison
-- [x] Account risk alert generator
-- [x] Read-only local MCP server
-- [x] Persistent Ollama-powered LangGraph investigation agent
-- [x] Evidence ledger and report generation
-- [x] Deterministic and qualitative claim verification
-- [x] Human approval workflow
-- [x] Local MLflow experiments and agent traces
-- [x] Interactive investigation dashboard
-- [x] Automated tests, pinned dependencies and offline deployment
-- [x] Research-style evaluation report with protocol deviations and limitations
-
-
-
-## Phase 1 — the data pipeline
-
-```bash
-.venv/bin/aml datasets                      # which releases are present locally
-.venv/bin/aml ingest   --dataset HI-Small   # CSV -> label-isolated Parquet
-.venv/bin/aml split    --dataset HI-Small   # chronological 60/20/20 boundaries
-.venv/bin/aml validate --dataset HI-Small --strict
-.venv/bin/aml features --dataset HI-Small   # strictly point-in-time features
-.venv/bin/aml profile  --dataset HI-Small
-```
-
-Override locations with `AML_RAW_DIR` and `AML_PROCESSED_DIR`, or `--raw` / `--out`.
-
-### Output layout
-
-```text
-data/processed/
-├── HI-Small/
-│   ├── transactions.parquet            # agent-visible; no label column exists here
-│   ├── accounts.parquet
-│   ├── features.parquet                # 37 strictly causal features
-│   ├── splits.parquet  splits.json
-│   ├── profile.json
-│   ├── transactions_manifest.json      # source checksum, counts, time span
-│   └── accounts_manifest.json
-├── labels/
-│   └── HI-Small/
-│       ├── transaction_labels.parquet  # is_laundering — training/evaluation only
-│       └── label_profile.json          # prevalence is ground truth too
-└── evaluation/
-    └── HI-Small/
-        └── laundering_patterns.parquet # typology ground truth — never agent-visible
-```
 
 **Label isolation is structural.** Ground truth lives in *sibling* directories of the dataset
 directory, never inside it, so anything that walks or globs `HI-Small/` — a future MCP tool, a
@@ -243,9 +192,6 @@ That guarantee is audited against the real release, not just the fixtures — ac
 237,820 (sending account, minute) groups holding more than one transaction, the largest with
 103, no feature varies inside a group:
 
-```bash
-.venv/bin/python -m pytest -m slow     # real-data leakage audits
-```
 
 Cold start is real and not a defect: 8.59% of transactions are the sending account's first
 observed event, over a 17.7-day window.
@@ -265,14 +211,7 @@ measures rounding rather than behaviour. Their magnitude is carried by
 "e^ratio times this account's usual amount". Resulting distribution: 85.6% of rows scored,
 median |z| 0.63, p99.9 24.5, max 253.
 
-## Phase 2 — detection
 
-```bash
-uv pip install -e ".[dev,detection]"
-.venv/bin/aml train  --dataset HI-Small --models all
-.venv/bin/aml alerts --dataset HI-Small --model xgboost
-.venv/bin/aml explain HI-Small-04737309 --model xgboost
-```
 
 ### Protocol
 
@@ -320,18 +259,6 @@ investigation needs the few transactions behind one alert, not 5M attributions. 
 are **refused** rather than silently explained with an approximate explainer, since this output
 is cited as evidence in Phase 5. Missing feature values render as "not available", never `nan`.
 
-## Phase 3 — the read-only MCP evidence server
-
-```bash
-uv pip install -e ".[dev,detection,agent]"
-.venv/bin/aml serve --case-id CASE-001 --account-id 1244:800A79350 \
-  --window-start 2022-09-08T00:00:00 --window-end 2022-09-15T00:00:00
-```
-
-Nine tools over stdio: `get_account_profile`, `get_transactions`,
-`get_transaction_summary`, `get_counterparties`, `get_account_network`,
-`analyze_behavior`, `get_model_explanation`, `get_evidence`, `retrieve_policy`.
-
 ### What makes it safe to point an LLM at
 
 | Property | How it holds |
@@ -373,7 +300,7 @@ of those in the window — scores exist only for the split being evaluated. On a
 alert that was 19 against the evidence layer's 23 for the same window. The field is named for
 what it counts so a report cannot present the two as one number.
 
-## Phase 4 — the investigation agent
+## The investigation agent
 
 ```bash
 .venv/bin/aml investigate --dataset HI-Small --rank 0
@@ -436,7 +363,7 @@ next steps phrased as proposals for a reviewer rather than actions taken. Zero e
 Graph tests run against a scripted model satisfying the same contract, so they exercise real
 node logic deterministically rather than asserting against a multi-minute model call.
 
-## Phase 5 — reporting and claim verification
+## Reporting and claim verification
 
 ```bash
 .venv/bin/aml report CASE-0000 --dataset HI-Small          # render as Markdown
@@ -500,7 +427,7 @@ field but left the optional prose sections (`account_information`, `activity_ana
 Left as is: forcing them would invite padding, and an honest blank beats invented prose. A
 stronger model should be expected to fill them.
 
-## Phase 6 — evaluation
+## Evaluation
 
 ```bash
 .venv/bin/aml benchmark --dataset HI-Small              # measured vs published F1
@@ -554,15 +481,8 @@ the paper's best published figure (GFP + XGBoost, 63.23 ± 0.17) — and the com
 refuses to present that as a result, because the features, split boundaries, hyperparameters,
 seed count and scoring protocol all differ.
 
-### Deliberate deviation: 20 cases, not 200
 
-Plan §5.3 proposes ~200 cases. At 11–20 min each on CPU-bound inference that is 40–65 hours,
-before the human-adjudicated claim annotation the plan also asks for. The sampler and harness
-take any size; only the default is smaller, and sample size travels with interval width. The
-deterministic gates need no annotation, so those measurements hold at any size — only
-qualitative judgement is sample-limited.
-
-## Phase 7 — dashboard and deployment
+## Dashboard and deployment
 
 ```bash
 make demo            # miniature synthetic release — no 475 MB download
@@ -574,7 +494,7 @@ docker compose up    # dashboard + ollama, both bound to localhost
 Six panels: alert queue, transaction network, evidence explorer, case review, model
 performance, agent observability.
 
-**All logic lives outside Streamlit.** Streamlit code can't be unit tested, so
+**All logic lives outside Streamlit.**,
 `dashboard/app.py` arranges widgets and everything behind it is in `aml.dashboard` with tests.
 
 **The review panel writes no status itself.** It validates a submission and resumes the paused
@@ -587,12 +507,6 @@ accountable for it is exactly what this gate exists to prevent.
 Panels render empty rather than raising when artifacts are missing, so the dashboard opens on a
 fresh clone. An un-investigated alert is labelled `not investigated`, never left null.
 
-### Offline operation is tested, not asserted
-
-`scripts/offline_check.py` refuses any non-local socket, then runs ingest → features → validate
-→ split → train → alerts. Anything reaching for the network fails loudly instead of silently
-succeeding because the machine happens to be online. Local sockets stay open — Ollama and MCP
-stdio are local services.
 
 ### What's optional
 
