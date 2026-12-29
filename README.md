@@ -4,8 +4,7 @@ End-to-end, fully local Anti-Money Laundering platform: predictive detection, gr
 analytics, an evidence-grounded LangGraph investigation agent, claim verification and
 human approval. No paid APIs, no cloud inference.
 
-> This is a research and portfolio system, not a production compliance system. An alert is
-> not evidence of criminal intent or proof of money laundering.
+This is a research and portfolio system, not a production compliance system. An alert is not evidence of criminal intent or proof of money laundering.
 
 ## Status
 
@@ -39,14 +38,6 @@ All twelve from plan §10:
 Not built, and recorded as such: Snap ML graph features and the optional GNN (plan §4 lists
 both as optional), and the ablation study is configured but not run.
 
-## Setup
-
-Requires Python 3.11 and the IBM AMLworld CSVs in `archive/`
-([Kaggle](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)).
-
-```bash
-uv venv --python 3.11 .venv && uv pip install -e ".[dev]"
-```
 
 ## Phase 1 — the data pipeline
 
