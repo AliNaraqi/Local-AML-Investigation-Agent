@@ -1,0 +1,43 @@
+# Local deployment. Everything binds to 127.0.0.1: nothing in this stack is
+# intended to be reachable from another machine, and a dashboard that renders
+# synthetic financial records should not be listening on a LAN by accident.
+#
+# Both services are optional in the sense that the CLI works without either:
+#   - `ollama` is needed only for `aml investigate` and the dashboard's review
+#     action. Detection, features, alerts and evaluation run without it.
+#   - `dashboard` is a viewer. The pipeline is CLI-driven.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      # Named volume so ~5 GB of weights survive a rebuild.
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      AML_RAW_DIR: /data/raw
+      AML_PROCESSED_DIR: /data/processed
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      # Read-only: the dashboard displays and reviews, it does not ingest.
+      - ./archive:/data/raw:ro
+      - ./data/processed:/data/processed
+      - ./mlruns:/app/mlruns
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ollama-models:

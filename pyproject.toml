@@ -1,0 +1,74 @@
+[project]
+name = "local-aml-investigation-agent"
+version = "0.1.0"
+description = "Local, offline AML detection + evidence-grounded agentic investigation platform"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "polars>=1.17,<2",
+    "pyarrow>=18,<20",
+    "duckdb>=1.1,<2",
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+    "pyyaml>=6,<7",
+    "typer>=0.15,<1",
+    "rich>=13,<15",
+]
+
+[project.optional-dependencies]
+agent = [
+    # Pinned below 2.0: langchain-mcp-adapters (the LangGraph bridge) requires
+    # mcp<2, and the 2.x SDK renamed FastMCP to MCPServer with a different
+    # Tool model. See docs/decisions.md.
+    "mcp>=1.24,<2",
+    "langgraph>=1.0,<2",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "langchain-ollama>=1,<2",
+    "langchain-mcp-adapters>=0.3,<1",
+]
+detection = [
+    "scikit-learn>=1.5,<2",
+    "xgboost>=2.1,<4",
+    "lightgbm>=4.5,<5",
+    "mlflow>=2.18,<4",
+    "shap>=0.46,<1",
+    # shap pulls numba; without these floors the resolver picks llvmlite 0.36,
+    # which has no Python 3.11 wheel and fails to build from source.
+    "numba>=0.60",
+    "llvmlite>=0.43",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "anyio>=4,<5",
+    "pytest-cov>=6,<8",
+    "ruff>=0.8,<1",
+]
+
+[project.scripts]
+aml = "aml.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q -m 'not slow'"
+markers = [
+    "slow: touches the full HI-Small dataset rather than fixtures",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixture CSVs are verbatim copies of the real AMLworld header rows.
+"tests/conftest.py" = ["E501"]

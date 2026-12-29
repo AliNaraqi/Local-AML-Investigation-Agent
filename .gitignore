@@ -1,0 +1,37 @@
+# Raw datasets (tens of GB) — never commit
+archive/
+data/raw/
+data/processed/
+data/evaluation/
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+
+# MLflow / models
+mlruns/
+mlartifacts/
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Superpowers scratch
+.superpowers/
+
+# OS / editors
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
