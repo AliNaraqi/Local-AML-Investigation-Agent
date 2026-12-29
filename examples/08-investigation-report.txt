@@ -1,0 +1,90 @@
+Output of `aml report`. Rendered from the structured JSON report of a real
+investigation. Findings keep their kind and their evidence ids, so a reader can
+tell a fact from an unestablished hypothesis and see what each rests on.
+Status appears above the first finding: a draft mistaken for an approved finding
+is the most consequential way to misread this document.
+==============================================================================
+
+# Investigation report — CASE-P5
+
+**Status:** Pending analyst review  
+**Account:** `231212:80ED002D0`  
+**Window:** 2022-09-08T00:00:00 to 2022-09-15T00:00:00  
+**Report version:** 1
+
+> A model alert is a prioritisation signal, not evidence of criminal intent or proof of money laundering. This report is generated from synthetic transaction data for research purposes.
+
+## 1. Executive summary
+
+This case has been flagged with a high alert score of 0.9998857975006104 (xgboost). The account has had activity with 20 counterparties in the given window and there are transactions involving multiple currencies.
+
+## 2. Reason for the alert
+
+High alert score
+
+## 3. Account information
+
+_Not provided._
+
+## 4. Transaction activity
+
+_Not provided._
+
+## 5. Counterparty assessment
+
+_Not provided._
+
+## 6. Model risk score and explanation
+
+_Not provided._
+
+## 7. Findings
+
+| Type | Statement | Evidence |
+|---|---|---|
+| Hypothesis — not established | The account has received and sent equal amounts in Rupee. | `CASE-P5-E-002` |
+| Fact | The account has had activity with 20 counterparties in the given window. | `CASE-P5-E-004` |
+
+## 8. Alternative explanations
+
+- The equal amounts received and sent in Rupee could be due to a currency exchange or conversion service.
+- The transactions involving multiple currencies may be legitimate business activity.
+
+## 9. Missing information and limitations
+
+- KYC status of the account holder is absent
+- Beneficial ownership of the account is absent
+- Account opening date is absent
+- Customer risk rating is absent
+- Expected activity profile is absent
+- Occupation or business purpose of the account holder is absent
+- Not established by the available evidence, retained as an unresolved hypothesis: The account has received and sent equal amounts in Rupee.
+- A statement was removed because the evidence contradicted it: There are transactions involving 8 different currencies.
+
+## 10. Recommended next investigative steps
+
+- Verify the KYC status of the account holder
+- Investigate beneficial ownership of the account
+- Review account opening date and customer risk rating
+
+## 11. Evidence references
+
+- `CASE-P5-E-001`
+- `CASE-P5-E-002`
+- `CASE-P5-E-003`
+- `CASE-P5-E-004`
+
+## 12. Verification
+
+- Verifiable factual claims: 3
+- Fully supported: 1
+- Evidence-supported claim rate: 33.3%
+- Valid evidence references: 100.0%
+
+**Claims not fully supported:**
+- _partially_supported_ — The account has received and sent equal amounts in Rupee. (The evidence shows that for the currency 'Rupee', the received_amount is 271984.19 and the sent_amount is also 271984.19, but it does not provide information about whether this is true for all currencies.)
+- _contradicted_ — There are transactions involving 8 different currencies. (the cited evidence contains no such figure as 8)
+
+## 13. Human approval
+
+This report is a **draft awaiting human review**. It has not been approved and no conclusion in it is final.

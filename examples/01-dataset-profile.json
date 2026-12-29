@@ -1,0 +1,161 @@
+{
+  "_what_this_is": "Output of `aml profile`. Measured from the real HI-Small release. Note there is no positive count here: prevalence is label-derived and is written to the labels directory instead, so the agent-visible profile carries no ground truth.",
+  "dataset_dir": "<project>/data/processed/HI-Small",
+  "transaction_count": 5078345,
+  "account_count": 518581,
+  "transacting_account_count": 515088,
+  "bank_count": 30470,
+  "timestamp_min": "2022-09-01T00:00:00",
+  "timestamp_max": "2022-09-18T16:18:00",
+  "span_days": 17.679166666666667,
+  "self_transfer_count": 591212,
+  "cross_currency_count": 72170,
+  "payment_format_counts": {
+    "Cheque": 1864331,
+    "Credit Card": 1323324,
+    "ACH": 600797,
+    "Cash": 490891,
+    "Reinvestment": 481056,
+    "Wire": 171855,
+    "Bitcoin": 146091
+  },
+  "payment_currency_counts": {
+    "US Dollar": 1895172,
+    "Euro": 1168297,
+    "Swiss Franc": 234860,
+    "Yuan": 213752,
+    "Shekel": 192184,
+    "Rupee": 190202,
+    "UK Pound": 180738,
+    "Yen": 155209,
+    "Ruble": 155178,
+    "Bitcoin": 146066,
+    "Canadian Dollar": 140042,
+    "Australian Dollar": 136769,
+    "Mexican Peso": 110159,
+    "Saudi Riyal": 89014,
+    "Brazil Real": 70703
+  },
+  "amount_by_currency": {
+    "US Dollar": {
+      "count": 1895172,
+      "min": 0.01,
+      "median": 904.13,
+      "p99": 3120249.51,
+      "max": 16620608535.74,
+      "total": 695819564575.51
+    },
+    "Euro": {
+      "count": 1168297,
+      "min": 0.01,
+      "median": 747.31,
+      "p99": 2503465.02,
+      "max": 13463989346.24,
+      "total": 307419216606.81
+    },
+    "Swiss Franc": {
+      "count": 234860,
+      "min": 0.01,
+      "median": 785.25,
+      "p99": 3388457.26,
+      "max": 3576835693.12,
+      "total": 75775761100.5
+    },
+    "Yuan": {
+      "count": 213752,
+      "min": 0.01,
+      "median": 6065.82,
+      "p99": 20953859.2,
+      "max": 5243592783.03,
+      "total": 351361926125.4
+    },
+    "Shekel": {
+      "count": 192184,
+      "min": 0.01,
+      "median": 3115.04,
+      "p99": 8804580.64,
+      "max": 9494645650.85,
+      "total": 189379822979.3
+    },
+    "Rupee": {
+      "count": 190202,
+      "min": 0.01,
+      "median": 65475.12,
+      "p99": 278673705.43,
+      "max": 965933305301.71,
+      "total": 7008031220839.22
+    },
+    "UK Pound": {
+      "count": 180738,
+      "min": 0.01,
+      "median": 691.91,
+      "p99": 2704337.77,
+      "max": 1397665064.97,
+      "total": 45885515372.47
+    },
+    "Yen": {
+      "count": 155209,
+      "min": 0.01,
+      "median": 95949.86,
+      "p99": 351303688.5,
+      "max": 1046302363293.48,
+      "total": 6366561829331.84
+    },
+    "Ruble": {
+      "count": 155178,
+      "min": 0.01,
+      "median": 70070.45999999999,
+      "p99": 316428945.04,
+      "max": 626035501453.45,
+      "total": 6701431087719.14
+    },
+    "Bitcoin": {
+      "count": 146066,
+      "min": 1e-06,
+      "median": 0.069869,
+      "p99": 221.821432,
+      "max": 135890.107125,
+      "total": 3039527.527573
+    },
+    "Canadian Dollar": {
+      "count": 140042,
+      "min": 0.01,
+      "median": 1142.96,
+      "p99": 3922070.79,
+      "max": 21500692156.37,
+      "total": 80959662100.84
+    },
+    "Australian Dollar": {
+      "count": 136769,
+      "min": 0.01,
+      "median": 1301.55,
+      "p99": 3469139.0,
+      "max": 2474350163.85,
+      "total": 46903393007.43
+    },
+    "Mexican Peso": {
+      "count": 110159,
+      "min": 0.01,
+      "median": 18922.55,
+      "p99": 52710977.93,
+      "max": 30893133697.47,
+      "total": 656440081973.27
+    },
+    "Saudi Riyal": {
+      "count": 89014,
+      "min": 0.01,
+      "median": 3488.82,
+      "p99": 9365747.58,
+      "max": 3725980237.05,
+      "total": 63730136950.840004
+    },
+    "Brazil Real": {
+      "count": 70703,
+      "min": 0.01,
+      "median": 5331.73,
+      "p99": 23800709.01,
+      "max": 149963208139.35,
+      "total": 309943602492.61
+    }
+  }
+}

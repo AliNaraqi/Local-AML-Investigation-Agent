@@ -7,6 +7,131 @@ human approval.
 This is a research and portfolio system, not a production compliance system. An alert is not evidence of criminal intent or proof of money laundering.
 
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph raw["Raw release (read-only)"]
+        CSV["IBM AMLworld CSV<br/>5.08M transactions"]
+    end
+
+    subgraph ingest["Phase 1 — ingestion"]
+        ING["Positional parse<br/>canonical ids<br/>chronological sort"]
+    end
+
+    subgraph agentvisible["Agent-visible artifacts"]
+        TX["transactions.parquet"]
+        ACC["accounts.parquet"]
+        FEAT["features.parquet<br/>37 point-in-time features"]
+    end
+
+    subgraph groundtruth["Ground truth — sibling dirs, never agent-reachable"]
+        LAB["labels/<br/>is_laundering"]
+        PAT["evaluation/<br/>laundering typologies"]
+    end
+
+    subgraph detect["Phase 2 — detection"]
+        MODEL["LightGBM / XGBoost / LogReg<br/>fit on train"]
+        THRESH["Threshold chosen<br/>on validation only"]
+        ALERT["Account-window alerts<br/>aggregated + deduped"]
+    end
+
+    subgraph mcp["Phase 3 — read-only MCP server (stdio)"]
+        TOOLS["9 tools, closed set<br/>no SQL surface<br/>case-scoped"]
+        LEDGER[("Evidence ledger<br/>insert-only, hashed")]
+    end
+
+    subgraph agent["Phase 4 — LangGraph agent"]
+        PLAN["plan → gather → analyze → draft"]
+        VERIFY["Phase 5 — verify<br/>1. citations<br/>2. arithmetic<br/>3. judge"]
+        REVISE["revise<br/>downgrade / remove"]
+    end
+
+    HUMAN{{"Human review<br/>interrupt + SQLite checkpoint"}}
+    OUT["Approved / rejected case<br/>+ audit trail"]
+
+    subgraph obs["Phases 6-7"]
+        EVAL["ESCR, targets, ablations"]
+        DASH["Streamlit dashboard"]
+    end
+
+    CSV --> ING
+    ING --> TX & ACC & LAB & PAT
+    TX --> FEAT
+    FEAT --> MODEL
+    LAB -. "join happens only here" .-> MODEL
+    MODEL --> THRESH --> ALERT
+    ALERT --> PLAN
+    TX & ACC & FEAT --> TOOLS
+    TOOLS <--> PLAN
+    TOOLS --> LEDGER
+    LEDGER --> VERIFY
+    PLAN --> VERIFY
+    VERIFY -- "unresolved, budget left" --> PLAN
+    VERIFY -- "unresolved, no budget" --> REVISE
+    REVISE --> HUMAN
+    VERIFY -- "clean" --> HUMAN
+    HUMAN -- "approve / reject" --> OUT
+    HUMAN -- "request revision" --> PLAN
+    OUT --> DASH
+    LEDGER --> EVAL
+    LAB -. "evaluation only" .-> EVAL
+
+    classDef secret fill:#ffe6e6,stroke:#c00,stroke-width:2px
+    classDef gate fill:#fff4d6,stroke:#d68910,stroke-width:2px
+    class LAB,PAT secret
+    class HUMAN gate
+```
+
+### The two boundaries that matter
+
+**Ground truth never reaches the agent.** Labels and typology annotations live in *sibling*
+directories of the dataset, so anything that walks or globs the dataset directory cannot reach
+them. The MCP server registers only the agent-visible Parquet as views — there is no query,
+well-formed or malicious, that returns a label. Four validation checks fail the build if one
+appears, including an exact-schema allowlist on the transaction table that catches a
+ground-truth column under *any* name.
+
+**The agent drafts; a human decides.** The approval gate is a LangGraph `interrupt` over a
+SQLite checkpointer, so the decision arrives from outside the graph and cannot be produced by
+the model. A resume value the graph does not recognise re-asks rather than guessing. The agent
+cannot approve a case, file a report, restrict an account, or assert criminal intent.
+
+### Where each decision is made
+
+| Decision | Made by |
+|---|---|
+| Which optional tools to call | model proposes → graph filters against a closed set |
+| Which tools always run | graph — four are mandatory |
+| Tool arguments | graph — fixed per tool, so no request for 100,000 rows |
+| Monetary totals and counts | SQL aggregates, never the model |
+| Whether a statement is a fact | model proposes → a citation to nonexistent evidence is downgraded |
+| Whether a figure is real | deterministic, before any model sees it |
+| Whether a claim is supported | an independent judge call, never the writer's self-assessment |
+| Whether the case is approved | **a human only** |
+
+## Example output
+
+[`examples/`](examples/) holds real artifacts from runs against the actual HI-Small release —
+not fixtures — so the system can be inspected without downloading 475 MB or waiting on
+CPU inference:
+
+| file | what it shows |
+|---|---|
+| `01-dataset-profile.json` | measured dataset statistics, with no label-derived figure in it |
+| `02-chronological-splits.json` | timestamp boundaries and realised fractions |
+| `03-detection-run-xgboost.json` | a full training run: params, seed, metrics, top features |
+| `04-account-alert-evaluation.json` | account-level operating point, selected on validation |
+| `05-evaluation-case-set.json` | stratified case set with missed positives held separately |
+| `06-evidence-ledger.json` | every tool result from one investigation, hashed and parameterised |
+| `07-claim-verification.json` | the three gates on a real case (ESCR 33.3%) |
+| `08-investigation-report.txt` | a rendered report, findings keeping kind and citations |
+| `09-cli-session.txt` | terminal output of the pipeline commands |
+
+`07` is worth reading closely: it contains a claim the numeric gate graded *contradicted* that
+was actually **true** — the gate did not count collection lengths as evidence figures, so it
+rejected a correct statement about the number of currencies. That run is what found the defect.
+
 ## Deliverables
 
 All twelve from plan §10:

@@ -1,0 +1,63 @@
+Output of the pipeline commands against the real IBM AMLworld HI-Small release.
+Captured on a 16 GB MacBook; inference is CPU-bound (Ollama reports size_vram: 0).
+==============================================================================
+
+$ aml datasets
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃ dataset   ┃ transactions ┃ accounts ┃ patterns ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│ HI-Small  │ yes          │ yes      │ yes      │
+│ LI-Small  │ yes          │ yes      │ yes      │
+│ HI-Medium │ yes          │ yes      │ yes      │
+│ LI-Medium │ yes          │ yes      │ yes      │
+│ HI-Large  │ yes          │ yes      │ yes      │
+│ LI-Large  │ yes          │ yes      │ yes      │
+└───────────┴──────────────┴──────────┴──────────┘
+
+$ aml validate --dataset HI-Small --strict
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ check                                ┃ result ┃ detail                                           ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ no_label_columns_in_transactions     │ PASS   │ no ground-truth columns present                  │
+│ transaction_schema                   │ PASS   │ schema matches TRANSACTION_SCHEMA exactly        │
+│ no_ground_truth_files_in_dataset_dir │ PASS   │ no ground-truth files beside the agent-visible   │
+│                                      │        │ tables                                           │
+│ unique_transaction_ids               │ PASS   │ 5078345 rows, 5078345 distinct ids               │
+│ no_nulls_in_required_columns         │ PASS   │ no nulls                                         │
+│ chronological_order                  │ PASS   │ timestamps are non-decreasing                    │
+│ non_negative_amounts                 │ PASS   │ all amounts >= 0                                 │
+│ no_label_columns_in_features         │ PASS   │ no ground-truth columns present                  │
+│ unique_account_ids                   │ PASS   │ 518581 accounts, 518581 distinct ids             │
+│ accounts_cover_transactions          │ PASS   │ every transacting account is in the account      │
+│                                      │        │ registry                                         │
+│ labels_align_one_to_one              │ PASS   │ every transaction has exactly one label          │
+└──────────────────────────────────────┴────────┴──────────────────────────────────────────────────┘
+all checks passed
+
+$ aml benchmark --dataset HI-Small
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┓
+┃ model               ┃ source    ┃ minority-class F1 (%) ┃ sd   ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━┩
+│ GFP + XGBoost       │ published │ 63.23                 │ 0.17 │
+│ GFP + LightGBM      │ published │ 62.86                 │ 0.25 │
+│ PNA                 │ published │ 56.77                 │ 2.41 │
+│ GIN + Edge Updates  │ published │ 47.73                 │ 7.86 │
+│ GIN                 │ published │ 28.70                 │ 1.13 │
+│ lightgbm            │ measured  │ 66.19                 │ —    │
+│ xgboost             │ measured  │ 66.01                 │ —    │
+│ logistic_regression │ measured  │ 42.53                 │ —    │
+└─────────────────────┴───────────┴───────────────────────┴──────┘
+These figures are NOT directly comparable with the published results: the protocol differs in 4 
+recorded way(s). Read the measured values as the performance of a different feature set under a 
+related protocol, not as a benchmark result.
+Recorded protocol deviations
+  - Features are point-in-time account history, not the paper's Graph Feature Preprocessor; no graph
+features are used at all.
+  - Split boundaries, hyperparameters, seeds and tie handling are this project's own, not the 
+paper's.
+  - Results are from a single seed, so no standard deviation is available to compare against the 
+paper's spread.
+  - Scoring is strictly point-in-time: a transaction's features never see another transaction from 
+the same minute. The paper's GNN protocol uses cumulative snapshots that can include edges from the 
+evaluated batch.
+

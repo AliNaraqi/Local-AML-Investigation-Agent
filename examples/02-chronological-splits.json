@@ -1,0 +1,17 @@
+{
+  "_what_this_is": "Output of `aml split`. Inclusive timestamp boundaries so tied timestamps never straddle a cut. The realised fractions drift from 60/20/20 because ties are respected.",
+  "train_end": "2022-09-06T13:36:00",
+  "validation_end": "2022-09-08T16:12:00",
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "counts": {
+    "train": 3047216,
+    "validation": 1015565,
+    "test": 1015564
+  },
+  "realised_fractions": {
+    "train": 0.600041,
+    "validation": 0.19998,
+    "test": 0.199979
+  }
+}

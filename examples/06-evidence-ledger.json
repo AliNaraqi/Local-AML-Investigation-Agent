@@ -1,0 +1,367 @@
+{
+  "_what_this_is": "Every tool result recorded for one real investigation, from the read-only MCP server. Each carries the parameters that produced it, the dataset version, the retrieval time and a SHA-256 over its content. Records are insert-only; a failed tool call writes an error record rather than nothing.",
+  "records": [
+    {
+      "evidence_id": "CASE-P5-E-001",
+      "tool": "get_account_profile",
+      "parameters": {
+        "account_id": "231212:80ED002D0",
+        "case_id": "CASE-P5",
+        "window_end": "2022-09-15T00:00:00",
+        "window_start": "2022-09-08T00:00:00"
+      },
+      "dataset_version": "HI-Small",
+      "as_of": "2022-09-15T00:00:00",
+      "evidence_hash": "d845781417790da72eb25efcf57d35797d116ab39b3f6b0addecb18daa392a46",
+      "is_error": false,
+      "result": {
+        "account_id": "231212:80ED002D0",
+        "account_number": "80ED002D0",
+        "bank_id": 231212,
+        "bank_name": "Netherlands Bank #500",
+        "entity_id": "80093FF10",
+        "entity_name": "Partnership #27993",
+        "found": true,
+        "unavailable_fields": [
+          "kyc_status",
+          "beneficial_ownership",
+          "account_opening_date",
+          "customer_risk_rating",
+          "expected_activity_profile",
+          "occupation_or_business_purpose",
+          "source_of_funds"
+        ]
+      }
+    },
+    {
+      "evidence_id": "CASE-P5-E-002",
+      "tool": "get_transaction_summary",
+      "parameters": {
+        "account_id": "231212:80ED002D0",
+        "case_id": "CASE-P5",
+        "window_end": "2022-09-15T00:00:00",
+        "window_start": "2022-09-08T00:00:00"
+      },
+      "dataset_version": "HI-Small",
+      "as_of": "2022-09-15T00:00:00",
+      "evidence_hash": "f61ab35832dd886fe6fa65fd1a09d06f06927aee96950c66ebc83708a7e6f46a",
+      "is_error": false,
+      "result": {
+        "by_currency": [
+          {
+            "currency": "Rupee",
+            "received_amount": 271984.19,
+            "sent_amount": 271984.19,
+            "total_amount": 543968.38,
+            "transaction_count": 2
+          },
+          {
+            "currency": "Brazil Real",
+            "received_amount": 78273.81,
+            "sent_amount": 78273.81,
+            "total_amount": 156547.62,
+            "transaction_count": 6
+          },
+          {
+            "currency": "US Dollar",
+            "received_amount": 55652.42,
+            "sent_amount": 55652.42,
+            "total_amount": 111304.84,
+            "transaction_count": 12
+          },
+          {
+            "currency": "Euro",
+            "received_amount": 4592.97,
+            "sent_amount": 91557.7,
+            "total_amount": 96150.67,
+            "transaction_count": 22
+          },
+          {
+            "currency": "Yuan",
+            "received_amount": 44561.41,
+            "sent_amount": 44561.41,
+            "total_amount": 89122.82,
+            "transaction_count": 2
+          },
+          {
+            "currency": "Shekel",
+            "received_amount": 36568.12,
+            "sent_amount": 36568.12,
+            "total_amount": 73136.24,
+            "transaction_count": 2
+          },
+          {
+            "currency": "Swiss Franc",
+            "received_amount": 4802.11,
+            "sent_amount": 4802.11,
+            "total_amount": 9604.22,
+            "transaction_count": 2
+          },
+          {
+            "currency": "Australian Dollar",
+            "received_amount": 954.28,
+            "sent_amount": 954.28,
+            "total_amount": 1908.56,
+            "transaction_count": 2
+          }
+        ],
+        "coverage": {
+          "account_id": "231212:80ED002D0",
+          "case_id": "CASE-P5",
+          "window_end": "2022-09-15T00:00:00",
+          "window_start": "2022-09-08T00:00:00"
+        },
+        "first_transaction": "2022-09-08 00:29:00",
+        "last_transaction": "2022-09-12 17:26:00",
+        "note": "Amounts are reported per currency. This dataset mixes 15 currencies with no conversion table, so cross-currency totals are not defined.",
+        "received_count": 21,
+        "sent_count": 29,
+        "transaction_count": 36,
+        "transaction_ids": [
+          "HI-Small-03745296",
+          "HI-Small-03957095",
+          "HI-Small-04229744",
+          "HI-Small-04383764",
+          "HI-Small-04690880",
+          "HI-Small-04690881",
+          "HI-Small-04737300",
+          "HI-Small-04737301",
+          "HI-Small-04879657",
+          "HI-Small-04737302",
+          "HI-Small-04737303",
+          "HI-Small-04737304",
+          "HI-Small-04737305",
+          "HI-Small-04737306",
+          "HI-Small-04737307",
+          "HI-Small-04737308",
+          "HI-Small-04737309",
+          "HI-Small-04737310",
+          "HI-Small-04737311",
+          "HI-Small-04737312",
+          "HI-Small-04737313",
+          "HI-Small-04737314",
+          "HI-Small-04737315",
+          "HI-Small-04737316",
+          "HI-Small-04737317",
+          "HI-Small-04737318",
+          "HI-Small-04737319",
+          "HI-Small-04737320",
+          "HI-Small-04737321",
+          "HI-Small-04737322",
+          "HI-Small-04737323",
+          "HI-Small-04737324",
+          "HI-Small-04737325",
+          "HI-Small-04737326",
+          "HI-Small-04737327",
+          "HI-Small-04737328"
+        ]
+      }
+    },
+    {
+      "evidence_id": "CASE-P5-E-003",
+      "tool": "get_counterparties",
+      "parameters": {
+        "account_id": "231212:80ED002D0",
+        "case_id": "CASE-P5",
+        "max_rows": 50,
+        "window_end": "2022-09-15T00:00:00",
+        "window_start": "2022-09-08T00:00:00"
+      },
+      "dataset_version": "HI-Small",
+      "as_of": "2022-09-15T00:00:00",
+      "evidence_hash": "12eb1f1b4e317613d7c31928fc03107149cccbbfb52df42d721bfa44e69b0b43",
+      "is_error": false,
+      "result": {
+        "coverage": {
+          "account_id": "231212:80ED002D0",
+          "case_id": "CASE-P5",
+          "window_end": "2022-09-15T00:00:00",
+          "window_start": "2022-09-08T00:00:00"
+        },
+        "rows": [
+          {
+            "counterparty_id": "231212:80ED002D0",
+            "direction": "incoming",
+            "first_seen": "2022-09-09 18:31:00",
+            "last_seen": "2022-09-12 17:26:00",
+            "transaction_count": 14
+          },
+          {
+            "counterparty_id": "231212:80ED002D0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-09 18:31:00",
+            "last_seen": "2022-09-12 17:26:00",
+            "transaction_count": 14
+          },
+          {
+            "counterparty_id": "21918:8067D9E30",
+            "direction": "incoming",
+            "first_seen": "2022-09-09 17:01:00",
+            "last_seen": "2022-09-09 17:04:00",
+            "transaction_count": 2
+          },
+          {
+            "counterparty_id": "27140:80BC07010",
+            "direction": "incoming",
+            "first_seen": "2022-09-08 00:29:00",
+            "last_seen": "2022-09-10 00:13:00",
+            "transaction_count": 2
+          },
+          {
+            "counterparty_id": "28183:80A5253A0",
+            "direction": "incoming",
+            "first_seen": "2022-09-08 10:44:00",
+            "last_seen": "2022-09-09 05:45:00",
+            "transaction_count": 2
+          },
+          {
+            "counterparty_id": "1047:8006B5930",
+            "direction": "outgoing",
+            "first_seen": "2022-09-10 14:07:00",
+            "last_seen": "2022-09-10 14:07:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "110:80CCC00B0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-11 22:22:00",
+            "last_seen": "2022-09-11 22:22:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "115:80CEC52A0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 14:43:00",
+            "last_seen": "2022-09-12 14:43:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "1244:800A79350",
+            "direction": "outgoing",
+            "first_seen": "2022-09-10 15:52:00",
+            "last_seen": "2022-09-10 15:52:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "13516:80B77D070",
+            "direction": "incoming",
+            "first_seen": "2022-09-09 00:22:00",
+            "last_seen": "2022-09-09 00:22:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "142950:8107D2090",
+            "direction": "outgoing",
+            "first_seen": "2022-09-09 18:31:00",
+            "last_seen": "2022-09-09 18:31:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "1502:805EB9B90",
+            "direction": "outgoing",
+            "first_seen": "2022-09-10 16:16:00",
+            "last_seen": "2022-09-10 16:16:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "1688:80152EDC0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-11 14:57:00",
+            "last_seen": "2022-09-11 14:57:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "211075:80D4C7160",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 17:26:00",
+            "last_seen": "2022-09-12 17:26:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "212818:8053B7850",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 05:16:00",
+            "last_seen": "2022-09-12 05:16:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "220:808FDE640",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 09:43:00",
+            "last_seen": "2022-09-12 09:43:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "235580:80D599C70",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 09:11:00",
+            "last_seen": "2022-09-12 09:11:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "240243:80F5AB7A0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-11 18:14:00",
+            "last_seen": "2022-09-11 18:14:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "29715:80CB11750",
+            "direction": "outgoing",
+            "first_seen": "2022-09-10 12:32:00",
+            "last_seen": "2022-09-10 12:32:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "31208:80FB8A6A0",
+            "direction": "outgoing",
+            "first_seen": "2022-09-12 10:20:00",
+            "last_seen": "2022-09-12 10:20:00",
+            "transaction_count": 1
+          },
+          {
+            "counterparty_id": "6:80AF9E380",
+            "direction": "outgoing",
+            "first_seen": "2022-09-10 07:23:00",
+            "last_seen": "2022-09-10 07:23:00",
+            "transaction_count": 1
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "evidence_id": "CASE-P5-E-004",
+      "tool": "analyze_behavior",
+      "parameters": {
+        "account_id": "231212:80ED002D0",
+        "case_id": "CASE-P5",
+        "window_end": "2022-09-15T00:00:00",
+        "window_start": "2022-09-08T00:00:00"
+      },
+      "dataset_version": "HI-Small",
+      "as_of": "2022-09-15T00:00:00",
+      "evidence_hash": "9c9a577860f68b776b855f1f473b7631852a1da3590b481bd42065bdfa6d97b4",
+      "is_error": false,
+      "result": {
+        "comparable": true,
+        "coverage": {
+          "account_id": "231212:80ED002D0",
+          "case_id": "CASE-P5",
+          "window_end": "2022-09-15T00:00:00",
+          "window_start": "2022-09-08T00:00:00"
+        },
+        "prior": {
+          "counterparty_count": 4,
+          "first_transaction": "2022-09-01 00:05:00",
+          "transaction_count": 10
+        },
+        "reason": null,
+        "window": {
+          "counterparty_count": 20,
+          "transaction_count": 36
+        }
+      }
+    }
+  ]
+}

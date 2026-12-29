@@ -1,0 +1,24 @@
+{
+  "_what_this_is": "Output of `aml case-set`. Missed positives are held as a labelled diagnostic set rather than dropped - no investigation can start from an account that was never alerted. True positives are deliberately over-sampled, so unweighted metrics on this set describe the sample and not the deployment population.",
+  "strategy": {
+    "seed": 0,
+    "requested_size": 20,
+    "actual_size": 20,
+    "stratified": true,
+    "true_positive_share_requested": 0.5,
+    "note": "Alerted strata are deliberately over-sampled for true positives. Unweighted metrics on this set describe the sample, not the deployment population; see population_prevalence."
+  },
+  "population": {
+    "true_positive": 1561,
+    "false_positive": 4048,
+    "missed_positive": 663,
+    "true_negative": 350191
+  },
+  "population_prevalence": 0.0062390767064183375,
+  "sampled_proportions": {
+    "true_positive": 0.5,
+    "false_positive": 0.5
+  },
+  "case_count": 20,
+  "diagnostic_count": 663
+}

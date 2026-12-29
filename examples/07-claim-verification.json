@@ -1,0 +1,54 @@
+{
+  "_what_this_is": "Output of the three verification gates on a real case: citations, then arithmetic, then a qualitative judge, each able only to FAIL a claim. ESCR here is 33.3%. Note the claim graded contradicted at gate=numeric - at the time of this run the gate did not count collection lengths as evidence figures, so it wrongly rejected a true claim about the number of currencies. That defect was found by this run and is fixed.",
+  "verification": {
+    "claims": [
+      {
+        "claim": "The account has received and sent equal amounts in Rupee.",
+        "status": "partially_supported",
+        "evidence_ids": [
+          "CASE-P5-E-002"
+        ],
+        "reason": "The evidence shows that for the currency 'Rupee', the received_amount is 271984.19 and the sent_amount is also 271984.19, but it does not provide information about whether this is true for all currencies.",
+        "source_statement": "The account has received and sent equal amounts in Rupee.",
+        "gate": "judge",
+        "numeric_figures": [],
+        "unmatched_figures": []
+      },
+      {
+        "claim": "There are transactions involving 8 different currencies.",
+        "status": "contradicted",
+        "evidence_ids": [
+          "CASE-P5-E-002"
+        ],
+        "reason": "the cited evidence contains no such figure as 8",
+        "source_statement": "There are transactions involving 8 different currencies.",
+        "gate": "numeric",
+        "numeric_figures": [
+          8.0
+        ],
+        "unmatched_figures": [
+          8.0
+        ]
+      },
+      {
+        "claim": "The account has had activity with 20 counterparties in the given window.",
+        "status": "supported",
+        "evidence_ids": [
+          "CASE-P5-E-004"
+        ],
+        "reason": "The cited evidence shows that within the given window, there were 20 counterparties associated with the account.",
+        "source_statement": "The account has had activity with 20 counterparties in the given window.",
+        "gate": "judge",
+        "numeric_figures": [
+          20.0
+        ],
+        "unmatched_figures": []
+      }
+    ],
+    "escr": 33.333333333333336,
+    "verifiable_count": 3,
+    "supported_count": 1,
+    "reference_validity_rate": 1.0,
+    "reference_problems": []
+  }
+}

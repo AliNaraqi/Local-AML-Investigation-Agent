@@ -1,0 +1,44 @@
+{
+  "_what_this_is": "Output of `aml alerts`. Account-level, NOT comparable with transaction-level F1 or the published benchmark: a different population answering a different question. Aggregation and threshold were both selected on validation. The full candidate sweep is omitted here for size.",
+  "window_days": 7,
+  "selected_aggregation": "max_score",
+  "selected_threshold": 0.03857863321900368,
+  "validation": {
+    "aggregation": "max_score",
+    "threshold": 0.03857863321900368,
+    "metrics": {
+      "threshold": 0.03857863321900368,
+      "tp": 993,
+      "fp": 2943,
+      "fn": 539,
+      "tn": 231629,
+      "precision": 0.25228658536585363,
+      "recall": 0.6481723237597912,
+      "f1": 0.36320409656181424,
+      "false_positive_rate": 0.012546254454922155,
+      "flagged": 3936
+    },
+    "alerts_per_day": 1867.4925864909392,
+    "account_windows": 236104,
+    "positive_account_windows": 1532
+  },
+  "test": {
+    "aggregation": "max_score",
+    "threshold": 0.03857863321900368,
+    "metrics": {
+      "threshold": 0.03857863321900368,
+      "tp": 1561,
+      "fp": 4048,
+      "fn": 663,
+      "tn": 350191,
+      "precision": 0.2783027277589588,
+      "recall": 0.7018884892086331,
+      "f1": 0.39857015192135836,
+      "false_positive_rate": 0.01142731319815153,
+      "flagged": 5609
+    },
+    "alerts_per_day": 560.7053106560222,
+    "account_windows": 356463,
+    "positive_account_windows": 2224
+  }
+}
