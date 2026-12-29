@@ -6,17 +6,6 @@ human approval.
 
 This is a research and portfolio system, not a production compliance system. An alert is not evidence of criminal intent or proof of money laundering.
 
-## Steps
-
-| Phase | Scope | State |
-|---|---|---|
-| 1 | Dataset and data engineering 
-| 2 | AML detection model 
-| 3 | Local MCP investigation tools 
-| 4 | LangGraph investigation agent 
-| 5 | Reporting and claim verification 
-| 6 | Evaluation and benchmarking 
-| 7 | Dashboard and deployment 
 
 ## Deliverables
 
